@@ -1,0 +1,22 @@
+Meu ESP32 agora serve o próprio dashboard. 📈
+
+A ideia: ler um LDR e um potenciômetro e acompanhar os dois ao vivo no navegador do celular ou do PC, sem servidor externo, sem nuvem e sem internet.
+
+O que tem no projeto:
+• Servidor web assíncrono (ESPAsyncWebServer) rodando no core ESP32 3.x
+• Página, CSS, JavaScript e Chart.js gravados na flash da placa (LittleFS), nada de CDN
+• WebSocket mandando um frame JSON a cada 200 ms, com gráfico dos últimos 60 s
+• Quem abre a página recebe o histórico na hora, então o gráfico já nasce cheio
+• Leitura calibrada do ADC (analogReadMilliVolts) com média móvel
+• OLED ao lado da placa espelhando os valores e um mini-gráfico
+• Lógica separada do hardware, com 39 testes automatizados (Unity)
+• CI no GitHub Actions: roda os testes e compila o firmware para ESP32 a cada push
+• Esquemático no LTspice e documentação no GitHub
+
+O que mais me chamou atenção: o ADC2 do ESP32 para de funcionar quando o Wi-Fi liga. Sensor analógico com Wi-Fi tem que ir para o ADC1 (GPIO32 a 39), senão a leitura simplesmente morre.
+
+Código e esquemático no GitHub: https://github.com/Grolla05/ESP32-IoT-Dashboard
+
+[adicionar foto/vídeo da montagem e print do dashboard]
+
+#ESP32 #Arduino #IoT #WebSocket #ChartJS #Embedded #EngenhariaDeControleEAutomação #Maker #Portfólio

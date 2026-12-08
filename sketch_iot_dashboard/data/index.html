@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard IoT Multissensor — ESP32</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Dashboard IoT Multissensor</h1>
+      <p class="sub">ESP32 · WebSocket a 5 Hz · últimos 60 s</p>
+    </div>
+    <span id="status" class="status off">desconectado</span>
+  </header>
+
+  <main>
+    <section class="cards">
+      <article class="card ldr">
+        <h2>Luminosidade (LDR)</h2>
+        <p class="valor"><span id="ldr">--</span><small>%</small></p>
+        <div class="barra"><div id="ldrBarra"></div></div>
+        <p class="det">GPIO34 · <span id="ldrMv">--</span> mV · mín <span id="ldrMin">--</span> · máx <span id="ldrMax">--</span></p>
+      </article>
+      <article class="card pot">
+        <h2>Potenciômetro</h2>
+        <p class="valor"><span id="pot">--</span><small>%</small></p>
+        <div class="barra"><div id="potBarra"></div></div>
+        <p class="det">GPIO35 · <span id="potMv">--</span> mV · mín <span id="potMin">--</span> · máx <span id="potMax">--</span></p>
+      </article>
+    </section>
+
+    <section class="grafico">
+      <canvas id="chart" aria-label="Gráfico dos últimos 60 segundos"></canvas>
+    </section>
+
+    <p class="rodape">Frames: <span id="fps">0</span>/s · uptime da placa: <span id="uptime">--</span></p>
+  </main>
+
+  <script src="chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
