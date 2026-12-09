@@ -96,7 +96,7 @@ class Simbolo:
                 elif k == "PINATTR" and t[1] == "PinName" and pino is not None:
                     pino[2] = " ".join(t[2:])
                 elif k == "WINDOW":
-                    self.janelas[int(t[1])] = (int(t[2]), int(t[3]), int(t[5]) if len(t) > 5 and t[5].isdigit() else 2)
+                    self.janelas[int(t[1])] = (int(t[2]), int(t[3]), int(t[5]) if len(t) > 5 and t[5].isdigit() else 2, len(t) > 4 and t[4] == "Invisible")
                 elif k == "TEXT":
                     self.textos.append((int(t[1]), int(t[2]), " ".join(t[5:]).lstrip(";"), int(t[4]) if t[4].isdigit() else 2))
             except (ValueError, IndexError):
@@ -357,9 +357,11 @@ def renderizar(caminho, saida, escala):
         for idx, val in ((0, s["inst"]), (3, s["valor"])):
             if not val:
                 continue
-            jan = s["janelas"].get(idx) or sym.janelas.get(idx) or (24, -24 if idx == 0 else 8, 2)
-            jan = list(jan) + [2, False]
-            jx, jy, tam, invisivel = jan[0], jan[1], jan[2], jan[3]
+            jan = s["janelas"].get(idx) or sym.janelas.get(idx) or (24, -24 if idx == 0 else 8, 2, False)
+            # (x, y[, tam[, invisivel]]): completa só o que faltar, sem deslocar a flag
+            jx, jy = jan[0], jan[1]
+            tam = jan[2] if len(jan) > 2 else 2
+            invisivel = jan[3] if len(jan) > 3 else False
             if invisivel:
                 continue
             q = transformar(jx, jy, R) if idx not in s["janelas"] else (jx, jy)
